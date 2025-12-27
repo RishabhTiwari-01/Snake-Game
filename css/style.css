@@ -1,0 +1,167 @@
+/* *{
+    padding: 0;
+    margin: 0;
+}
+.body{
+    background-image: url(../images/bg.jpg);
+    min-height: 100vh;
+    background-size: 100vw 100vh;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+#scoreBox{
+    position: absolute;
+    top: 9px;
+    right: 200px;
+    font-size: 39px;
+    font-weight: bold;
+}
+#hiscoreBox{
+    position: absolute;
+    top: 59px;
+    right: 130px;
+    font-size: 39px;
+    font-weight: bold;
+}
+#board{
+    background: linear-gradient(rgb(170, 236, 170),rgba(236, 236, 167));
+    width: 90vmin;
+    height: 92vmin;
+    border: 2px solid black;
+    display: grid;
+    grid-template-rows: repeat(18,1fr);
+    grid-template-columns: repeat(18,1fr);
+
+}
+.head{
+    background: linear-gradient(red,yellow);
+    border: 2px solid purple;
+    transform: scale(1.02);
+    border-radius: 9px;
+}
+.snake{
+    background-color: purple;
+    border: .25vmin solid white;
+    border-radius: 12px;
+}
+.food{
+    background: linear-gradient(red,purple);
+    border: .25vmin solid black;
+    border-radius: 8px;
+
+} */
+
+
+
+
+
+
+
+/* Sabse upar Gaming Font import kar lo */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.body {
+    /* Background image agar hatai toh ye radial gradient kaam karega */
+    background: radial-gradient(circle, #1a1a2e 0%, #020205 100%);
+    /* background-image: url(../images/bg.jpg);  */
+    background-color: #071130;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column; /* Scores aur board ko align karne ke liye */
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+}
+
+#scoreBox {
+    position: absolute;
+    top: 20px;
+    right: 50px; /* Adjusted for better spacing */
+    font-size: 35px;
+    font-weight: bold;
+    /* color: #00ff88; */
+    color: #69B838;
+    text-shadow: 0 0 15px #00ff88;
+}
+
+#hiscoreBox {
+    position: absolute;
+    top: 70px;
+    right: 50px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #ff0055;
+    text-shadow: 0 0 15px #ff0055;
+}
+
+#board {
+    /* Modern Dark Theme Board */
+    /* background: rgba(10, 10, 12, 0.9); */
+    background-color: #181f31;
+    width: 90vmin;
+     height: 92vmin; 
+    /* border: 3px solid #1f1f2e; */
+    border: 3px solid #cacaca;
+    /* box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 242, 255, 0.1); */
+    box-shadow: 0 0 20px rgba(27, 19, 49, 0.8), inset 0 0 20px rgba(163, 163, 163, 0.1);
+    display: grid;
+    grid-template-rows: repeat(18, 1fr);
+    grid-template-columns: repeat(18, 1fr);
+    border-radius: 10px;
+}
+
+.head {
+    /* Snake Head with Glow */
+    /* background: linear-gradient(135deg, #00ff88, #00cc6a); */
+    background-color: #69B838;
+    /* border: 2px solid #ffffff; */
+    transform: scale(1.1);
+    border-radius: 4px;
+    box-shadow: 0 0 10px #00ff88;
+    z-index: 10;
+}
+
+.snake {
+    /* Snake Body Neon Blue */
+    background-color: #0088ff;
+    border: .25vmin solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    box-shadow: 0 0 10px #0088ff;
+}
+
+.food {
+    /* Food with Pulsing Glow */
+    background: radial-gradient(circle, #ff4d88, #ff0055);
+    border: .25vmin solid white;
+    border-radius: 50%; /* Food ko gol rakha hai better visibility ke liye */
+    box-shadow: 0 0 20px #ff0055;
+    animation: foodPulse 0.6s infinite alternate;
+}
+
+/* Food ki mast animation */
+@keyframes foodPulse {
+    from { transform: scale(0.8); }
+    to { transform: scale(1.1); }
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 800px) {
+    #scoreBox, #hiscoreBox {
+        position: static;
+        margin-bottom: 10px;
+        text-align: center;
+        right: auto;
+    }
+}
